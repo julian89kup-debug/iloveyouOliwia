@@ -17,38 +17,41 @@ body{
   font-family: Arial, sans-serif;
 }
 
+/* 📦 BIGGER BOX */
 .card{
-  width:320px;
+  width:420px;
   background:white;
-  padding:25px;
-  border-radius:25px;
+  padding:40px;
+  border-radius:30px;
   text-align:center;
-  box-shadow:0 10px 40px rgba(0,0,0,0.1);
+  box-shadow:0 15px 50px rgba(0,0,0,0.12);
   position:relative;
 }
 
 img{
-  width:160px;
-  border-radius:15px;
+  width:200px;
+  border-radius:18px;
 }
 
 h1{
   color:#ff4f97;
-  font-size:26px;
+  font-size:30px;
 }
 
+/* BUTTON AREA */
 .buttons{
-  margin-top:20px;
+  margin-top:25px;
   position:relative;
-  height:60px;
+  height:80px;
 }
 
 button{
   border:none;
-  padding:12px 24px;
+  padding:14px 30px;
   border-radius:999px;
   cursor:pointer;
   font-weight:bold;
+  font-size:18px;
 }
 
 #yes{
@@ -59,9 +62,9 @@ button{
 #no{
   background:#eee;
   position:absolute;
-  right:0;
 }
 
+/* hearts */
 @keyframes floatUp{
   0%{transform:translateY(0);opacity:0;}
   20%{opacity:1;}
@@ -108,34 +111,44 @@ const card=document.getElementById("card");
 
 let scale=1;
 
+/* 💨 BIGGER ESCAPE AREA (WHOLE SCREEN) */
 no.addEventListener("mouseenter",()=>{
-  const x=Math.random()*200-100;
-  const y=Math.random()*100-50;
-  no.style.transform=`translate(${x}px,${y}px)`;
-  scale+=0.08;
-  yes.style.transform=`scale(${scale})`;
+  const x = (Math.random() * window.innerWidth) - 100;
+  const y = (Math.random() * window.innerHeight) - 100;
+
+  no.style.position = "fixed";
+  no.style.left = x + "px";
+  no.style.top = y + "px";
+
+  scale += 0.1;
+  yes.style.transform = `scale(${scale})`;
 });
 
+/* YES CLICK */
 yes.onclick=()=>{
 
 card.innerHTML=`
 <h1>YAY!! ❤️</h1>
-<p style="color:#ff4f97;font-size:20px;">I love you so much 🥹💕</p>
+<p style="color:#ff4f97;font-size:22px;">I love you so much 🥹💕</p>
 `;
 
-for(let i=0;i<100;i++){
+for(let i=0;i<120;i++){
   const c=document.createElement("div");
   c.className="confetti";
   c.innerHTML="❤️";
+
   c.style.left="50%";
   c.style.top="50%";
+
   c.style.setProperty("--x",(Math.random()*800-400)+"px");
   c.style.setProperty("--y",(Math.random()*800-400)+"px");
+
   document.body.appendChild(c);
   setTimeout(()=>c.remove(),2000);
 }
 };
 
+/* floating hearts */
 for(let i=0;i<25;i++){
   const h=document.createElement("div");
   h.className="heart";
