@@ -17,7 +17,7 @@ body{
   font-family: Arial, sans-serif;
 }
 
-/* 📦 BIGGER BOX */
+/* 📦 BIG BOX */
 .card{
   width:420px;
   background:white;
@@ -52,6 +52,7 @@ button{
   cursor:pointer;
   font-weight:bold;
   font-size:18px;
+  transition:0.2s;
 }
 
 #yes{
@@ -64,7 +65,7 @@ button{
   position:absolute;
 }
 
-/* hearts */
+/* FLOATING HEARTS */
 @keyframes floatUp{
   0%{transform:translateY(0);opacity:0;}
   20%{opacity:1;}
@@ -77,6 +78,7 @@ button{
   animation:floatUp 5s linear infinite;
 }
 
+/* CONFETTI */
 .confetti{
   position:absolute;
   animation:explode 2s forwards;
@@ -109,25 +111,35 @@ const no=document.getElementById("no");
 const yes=document.getElementById("yes");
 const card=document.getElementById("card");
 
-let scale=1;
+let scale = 1;
 
-/* 💨 BIGGER ESCAPE AREA (WHOLE SCREEN) */
-no.addEventListener("mouseenter",()=>{
+/* 💔 NO BUTTON → YES GROWS + NO RUNS */
+function moveNo(){
   const x = (Math.random() * window.innerWidth) - 100;
   const y = (Math.random() * window.innerHeight) - 100;
 
   no.style.position = "fixed";
   no.style.left = x + "px";
   no.style.top = y + "px";
+}
 
-  scale += 0.1;
+/* when she tries to click NO */
+no.addEventListener("mouseenter", () => {
+  moveNo();
+});
+
+no.addEventListener("click", () => {
+  moveNo();
+
+  // 💕 YES GETS BIGGER EVERY CLICK
+  scale += 0.25;
   yes.style.transform = `scale(${scale})`;
 });
 
 /* YES CLICK */
-yes.onclick=()=>{
+yes.onclick = () => {
 
-card.innerHTML=`
+card.innerHTML = `
 <h1>YAY!! ❤️</h1>
 <p style="color:#ff4f97;font-size:22px;">I love you so much 🥹💕</p>
 `;
